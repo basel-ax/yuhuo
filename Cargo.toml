@@ -1,0 +1,46 @@
+[package]
+name = "yuhuo"
+version = "0.1.0"
+edition = "2021"
+description = "Proxy YouTube live chat comments to local keyboard events"
+license = "MIT"
+
+[dependencies]
+# System tray — pure Rust X11, no GTK needed
+tray = "0.1"
+
+# Keyboard input simulation
+enigo = "0.6"
+
+# GUI framework (egui) — OpenGL backend
+eframe = "0.34"
+egui = "0.34"
+
+# HTTP client for YouTube Data API
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+
+# Async runtime for YouTube polling
+tokio = { version = "1", features = ["rt", "rt-multi-thread", "macros", "time", "sync"] }
+
+# Serialization for config
+serde = { version = "1", features = ["derive"] }
+toml = "0.8"
+
+# XDG config directory support
+directories = "6"
+
+# Structured logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling — application may use anyhow (M-APP-ERROR)
+anyhow = "1"
+
+# URL parsing (video ID extraction)
+url = "2"
+
+# Time handling
+chrono = "0.4"
+
+# Image creation for tray icon
+image = "0.25"
